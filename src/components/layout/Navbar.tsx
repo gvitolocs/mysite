@@ -77,7 +77,7 @@ export default function Navbar() {
                   href={l.href}
                   aria-current={isActive(l.href) ? "location" : undefined}
                   class={cn(
-                    "rounded-sm px-2.5 py-1.5 font-mono text-[13px] uppercase tracking-[0.08em] transition-colors hover:text-foreground",
+                    "rounded-sm px-2.5 py-1.5 font-mono text-sm uppercase tracking-[0.08em] transition-colors hover:text-foreground",
                     isActive(l.href) ? "text-accent" : "text-muted",
                   )}
                 >
@@ -93,7 +93,7 @@ export default function Navbar() {
             href={site.social.github}
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden items-center gap-2 border border-white/15 px-3 py-1.5 font-mono text-[13px] uppercase tracking-[0.08em] text-muted transition-colors hover:border-accent/50 hover:text-foreground sm:inline-flex"
+            class="hidden items-center gap-2 border border-white/15 px-3 py-1.5 font-mono text-sm uppercase tracking-[0.08em] text-muted transition-colors hover:border-accent/50 hover:text-foreground sm:inline-flex"
           >
             <GitHubIcon />
             GitHub
