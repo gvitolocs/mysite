@@ -11,12 +11,12 @@ type ButtonProps = {
 };
 
 const base =
-  "relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium tracking-tight transition-[color,background-color,border-color,box-shadow,transform] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:hover:-translate-y-px motion-safe:active:scale-[0.98]";
+  "relative inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium tracking-tight transition-[color,background-color,border-color,box-shadow] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:active:scale-[0.98]";
 
 const styles = {
   primary:
-    "bg-accent text-zinc-950 shadow-[0_0_0_1px_rgba(45,212,191,0.35)] hover:shadow-[0_0_32px_-4px_rgba(45,212,191,0.45)]",
-  secondary: "border border-white/10 bg-white/[0.03] text-foreground hover:border-white/18 hover:bg-white/[0.06]",
+    "bg-accent text-[#04070e] hover:bg-[#67e8f9] hover:shadow-[0_0_36px_-6px_rgba(34,211,238,0.5)]",
+  secondary: "border border-white/15 text-foreground hover:border-accent/50 hover:bg-accent/[0.06]",
   ghost: "text-muted hover:text-foreground",
 } as const;
 

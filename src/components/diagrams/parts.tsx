@@ -3,7 +3,7 @@
  * Each diagram passes its own `id` prefix: three diagrams share one page, so pattern/marker ids must not clash.
  */
 
-export const TEAL = "#2dd4bf";
+export const TEAL = "#22d3ee";
 export const VIOLET = "#818cf8";
 
 export function Backdrop(props: { id: string }) {
@@ -55,7 +55,7 @@ export function Node(props: NodeProps) {
         height={props.h}
         rx="10"
         fill="rgba(255,255,255,0.03)"
-        stroke={props.accent ? "rgba(45,212,191,0.45)" : "rgba(255,255,255,0.12)"}
+        stroke={props.accent ? "rgba(34,211,238,0.45)" : "rgba(255,255,255,0.12)"}
       />
       <text
         x={cx}

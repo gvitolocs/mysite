@@ -10,8 +10,10 @@ type SectionProps = {
 
 export function Section(props: SectionProps) {
   return (
-    <section id={props.id} class={cn("relative scroll-mt-24", props.class)}>
-      <div class={cn("mx-auto max-w-6xl px-5 sm:px-6 lg:px-8", props.containerClass)}>{props.children}</div>
+    <section id={props.id} class={cn("relative scroll-mt-20", props.class)}>
+      <div class={cn("mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10", props.containerClass)}>
+        {props.children}
+      </div>
     </section>
   );
 }

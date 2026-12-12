@@ -16,7 +16,7 @@ export function TmelnikDiagram() {
       <g fill="none" stroke="rgba(255,255,255,0.2)">
         <rect x="60" y="40" width="100" height="184" rx="16" />
         <rect x="95" y="50" width="30" height="4" rx="2" fill="rgba(255,255,255,0.2)" stroke="none" />
-        <rect x="74" y="66" width="72" height="34" rx="5" stroke="rgba(45,212,191,0.4)" />
+        <rect x="74" y="66" width="72" height="34" rx="5" stroke="rgba(34,211,238,0.4)" />
         <rect x="74" y="106" width="72" height="34" rx="5" stroke="rgba(255,255,255,0.14)" />
         <rect x="74" y="146" width="72" height="34" rx="5" stroke="rgba(255,255,255,0.14)" />
         <line x1="66" y1="194" x2="154" y2="194" stroke="rgba(255,255,255,0.12)" />

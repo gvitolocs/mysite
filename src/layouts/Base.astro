@@ -35,7 +35,26 @@ const ogImage = new URL("/giuseppe-vitolo.jpg", Astro.site);
     <meta property="og:image:height" content="400" />
     <meta property="og:image:alt" content="Giuseppe Vitolo" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#050506" />
+    <meta name="theme-color" content="#04070e" />
+    <script is:inline>
+      // Gate the GSAP hero entrance. The class hides .hero-enter elements only while the bundled
+      // motion module is expected to animate them in; the timeout un-hides if it never runs.
+      (function () {
+        try {
+          var d = document.documentElement;
+          var welcome = window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+          var saveData = navigator.connection ? navigator.connection.saveData === true : false;
+          if (welcome && !saveData) {
+            d.classList.add("motion-ok");
+            setTimeout(function () {
+              d.classList.remove("motion-ok");
+            }, 4000);
+          }
+        } catch (e) {
+          /* no gating: content stays visible */
+        }
+      })();
+    </script>
     <slot name="head" />
   </head>
   <body class="min-h-full bg-background text-foreground">
