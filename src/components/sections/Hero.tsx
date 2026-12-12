@@ -69,11 +69,10 @@ export function Hero(props: { portrait: Portrait; children?: JSX.Element }) {
                   />
                 </div>
               </div>
-              <figcaption class="mt-5 space-y-2.5 border-t border-white/[0.08] pt-4 font-mono text-sm tracking-[0.06em] text-muted">
-                <p class="uppercase tracking-[0.16em]">{hero.presence.line2}</p>
-                <p class="inline-flex items-center gap-1.5">
+              <figcaption class="mt-5 border-t border-white/[0.08] pt-4 font-mono text-sm tracking-[0.06em] text-muted">
+                <p class="inline-flex items-center gap-1.5 uppercase tracking-[0.16em]">
                   <MapPin class="h-3.5 w-3.5" aria-hidden="true" />
-                  {site.location} · Europe/Copenhagen
+                  {hero.presence.line2}
                 </p>
               </figcaption>
             </figure>

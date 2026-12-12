@@ -77,16 +77,8 @@ body {
 .flow { stroke-dasharray: 4 6; }
 .scroll-progress { display: none; }
 
-/* Hero entrance gating: the inline head script only adds .motion-ok when motion is welcome and
-   the bundled GSAP module can animate; a failsafe timeout removes it so content can never stay hidden. */
-@media (prefers-reduced-motion: no-preference) {
-  .motion-ok .hero-enter {
-    opacity: 0;
-    transform: translate3d(0, 32px, 0);
-  }
-}
-
-/* Ambient CSS motion stays here; scroll reveals and the hero entrance are GSAP (src/scripts/motion.ts). */
+/* Ambient CSS motion stays here; scroll reveals and the hero entrance are GSAP (src/scripts/motion.ts),
+   which animates from its own start values, so nothing here hides content ahead of the module. */
 @media (prefers-reduced-motion: no-preference) {
   .menu-in { animation: menu-in 0.2s ease-out both; }
   .marquee { animation: marquee 44s linear infinite; }

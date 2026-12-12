@@ -11,7 +11,8 @@ Astro 7 static site. All UI components are SolidJS (`.tsx`, `jsxImportSource: so
 - Motion is GSAP (`gsap` + `ScrollTrigger`), initialized from `src/scripts/motion.ts` via the page `<script>` in
   `index.astro`. It is progressive enhancement only: static HTML must stay fully visible without JS, and every
   tween lives inside `gsap.matchMedia()` / `gsap.context()` so reduced motion, Save-Data and coarse pointers
-  skip it. `html.motion-ok` (set by an inline head script with a failsafe timeout) gates the hero entrance.
+  skip it. Nothing may hide content before that module runs (no inline head script, no `.motion-ok` CSS):
+  the hero entrance is a `gsap.from()` inside `motion.ts`, so a slow, blocked or missing bundle leaves it readable.
 - Ambient CSS animation (marquee, diagram flows, scroll-progress bar, bar-grow) stays in `src/styles/global.css`
   behind `prefers-reduced-motion: no-preference`. No scroll hijacking, no pinned sequences on mobile.
 - Production domain is `gvitolo.me`; `site` in `astro.config.mjs` drives canonical/OG and must stay correct.

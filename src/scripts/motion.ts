@@ -4,10 +4,12 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * The page's motion system. Everything here is progressive enhancement: the static HTML is fully
- * visible without this module (no-JS, failed load or reduced motion alike). gsap.matchMedia()
- * reverts every tween when its conditions stop holding, and the surrounding gsap.context()
- * reverts everything on pagehide, so repeated loads never stack triggers.
+ * The page's motion system. Everything here is progressive enhancement: no CSS or inline script hides
+ * anything ahead of this module, so the static HTML is fully visible without it (no-JS, failed or
+ * blocked load, reduced motion and Save-Data alike). Every animation starts from values declared here
+ * with gsap.from(), which records the untouched CSS state as its end state. gsap.matchMedia() reverts
+ * every tween when its conditions stop holding and the surrounding gsap.context() reverts everything on
+ * pagehide, so a bfcache restore or a repeated load never leaves content hidden or stacks triggers.
  */
 const motion = gsap.context(() => {
   const mm = gsap.matchMedia();
@@ -24,17 +26,19 @@ const motion = gsap.context(() => {
       const saveData =
         (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 
-      // Hero entrance: staggered rise of the .hero-enter elements the head script gated visible.
+      // Hero entrance: staggered rise of the .hero-enter elements from their CSS resting state.
+      // clearProps drops the inline styles once it lands, leaving the markup exactly as authored.
       if (!saveData) {
         const hero = gsap.utils.toArray<HTMLElement>(".hero-enter");
         if (hero.length) {
-          gsap.to(hero, {
-            opacity: 1,
-            y: 0,
+          gsap.from(hero, {
+            opacity: 0,
+            y: 32,
             duration: 1,
             ease: "power3.out",
             stagger: 0.09,
             delay: 0.1,
+            clearProps: "opacity,transform",
           });
         }
       }
