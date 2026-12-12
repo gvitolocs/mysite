@@ -26,11 +26,10 @@ async function loadField(): Promise<FieldExports> {
 /**
  * Hero background island: the particle simulation and its pixels come from Rust (WebAssembly); this component
  * only sizes the canvas, forwards the pointer and copies the finished frame. Loads after the page is idle and
- * stays off for reduced motion or Save-Data, where the static gradient remains.
+ * stays off for reduced motion or Save-Data, where the static tint remains.
  */
 export default function HeroField() {
   let canvas!: HTMLCanvasElement;
-  let badge!: HTMLParagraphElement;
 
   onMount(() => {
     const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
@@ -75,9 +74,6 @@ export default function HeroField() {
         return image!;
       };
 
-      let stepTotal = 0;
-      let stepCount = 0;
-      let lastReport = 0;
       let last = performance.now();
       let ready = false;
 
@@ -86,23 +82,12 @@ export default function HeroField() {
         last = now;
         if (pointer.active && now - pointer.last > 2000) pointer.active = 0;
 
-        const t0 = performance.now();
         field.step(dt, pointer.x, pointer.y, pointer.active);
-        stepTotal += performance.now() - t0;
-        stepCount++;
         ctx.putImageData(view(), 0, 0);
 
         if (!ready) {
           ready = true;
           canvas.dataset.ready = "true";
-          badge.dataset.ready = "true";
-        }
-        if (now - lastReport > 500) {
-          const ms = (stepTotal / stepCount).toFixed(2);
-          badge.textContent = `Particle field · Rust → WebAssembly · ${field.particle_count().toLocaleString("en")} particles · ${ms} ms/frame`;
-          stepTotal = 0;
-          stepCount = 0;
-          lastReport = now;
         }
         frame = requestAnimationFrame(tick);
       };
@@ -161,16 +146,10 @@ export default function HeroField() {
   });
 
   return (
-    <>
-      <canvas
-        ref={canvas}
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 h-full w-full opacity-0 mix-blend-screen transition-opacity duration-[1500ms] [mask-image:linear-gradient(100deg,rgba(0,0,0,0.28)_20%,black_75%)] data-[ready=true]:opacity-80"
-      />
-      <p
-        ref={badge}
-        class="absolute bottom-4 left-5 z-10 font-mono text-[10px] uppercase tracking-[0.18em] text-muted opacity-0 transition-opacity duration-700 data-[ready=true]:opacity-100 sm:left-6 lg:left-8"
-      />
-    </>
+    <canvas
+      ref={canvas}
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 h-full w-full opacity-0 mix-blend-screen transition-opacity duration-[1500ms] [mask-image:linear-gradient(100deg,rgba(0,0,0,0.08)_25%,rgba(0,0,0,0.45)_60%,black_85%)] data-[ready=true]:opacity-60"
+    />
   );
 }

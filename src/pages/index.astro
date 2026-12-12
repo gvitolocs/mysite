@@ -12,7 +12,7 @@ import { Vision } from "@/components/sections/Vision";
 import { Contact } from "@/components/sections/Contact";
 import { Projects } from "@/components/sections/Projects";
 import { Footer } from "@/components/layout/Footer";
-import portraitSrc from "@/assets/giuseppe-vitolo.jpg";
+import portraitSrc from "@/assets/giuseppe-vitolo-full.png";
 import pokoinShot from "@/assets/projects/pokoin.webp";
 import cardrailShot from "@/assets/projects/cardrail.webp";
 import prductShot from "@/assets/projects/prduct.webp";
@@ -44,4 +44,10 @@ const shots: Shots = { pokoin: await shot(pokoinShot), cardrail: await shot(card
     <Contact />
   </main>
   <Footer />
+
+  <script>
+    // GSAP motion system (hero entrance, scroll reveals, parallax). Progressive enhancement only:
+    // every section above is static HTML that is fully visible without this module.
+    import "@/scripts/motion";
+  </script>
 </Base>

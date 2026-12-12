@@ -1,60 +1,83 @@
 import { Download, Mail, MapPin } from "lucide-solid";
-import { Button } from "@/components/ui/Button";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/TechIcon";
-import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Section } from "@/components/layout/Section";
 import { contact, cv, site } from "@/data/content";
 
+const link =
+  "inline-flex items-center gap-1.5 text-sm font-medium underline decoration-[#3d4a5c]/40 underline-offset-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7490]";
+
+/** The light feature surface: an intentional contrast break that closes the page on the CV and contact links. */
 export function Contact() {
   const linkedin = site.social.linkedin;
 
   return (
-    <Section id="contact" class="py-24 md:pb-32 md:pt-28">
-      <div class="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-br from-surface/80 via-background to-surface/60 p-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] md:p-12 lg:p-14">
-        <div class="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-accent/10 blur-[100px]" />
-        <div class="pointer-events-none absolute -left-16 bottom-0 h-48 w-48 rounded-full bg-accent-secondary/10 blur-[90px]" />
+    <section id="contact" class="relative scroll-mt-20 bg-paper text-paper-ink">
+      <div class="mx-auto w-full max-w-7xl px-5 py-24 sm:px-8 md:py-32 lg:px-10">
+        <div class="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20">
+          <div>
+            <p data-reveal class="font-mono text-sm uppercase tracking-[0.22em] text-[#0e7490]">
+              {contact.eyebrow}
+            </p>
+            <h2
+              data-reveal
+              class="font-display mt-4 text-[clamp(2.5rem,6vw,4.5rem)] font-semibold leading-[1.0] tracking-tight"
+            >
+              {contact.title}
+            </h2>
+            <p data-reveal class="mt-6 max-w-xl text-lg leading-relaxed text-[#3d4a5c]">
+              {contact.body}
+            </p>
+          </div>
 
-        <div class="relative grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
-          <Reveal>
-            <SectionHeading eyebrow={contact.eyebrow} title={contact.title} description={contact.body} />
-          </Reveal>
-
-          <Reveal class="flex flex-col gap-4 lg:items-end">
-            <div class="flex w-full flex-col gap-3 sm:flex-row sm:justify-end">
-              <Button href={`mailto:${site.email}`} external icon={<Mail class="h-4 w-4" aria-hidden="true" />}>
+          <div data-reveal class="flex flex-col gap-5 lg:items-end">
+            <div class="flex flex-wrap gap-3">
+              <a
+                href={`mailto:${site.email}`}
+                class="inline-flex items-center gap-2 bg-paper-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-[#182740] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7490]"
+              >
+                <Mail class="h-4 w-4" aria-hidden="true" />
                 Email
-              </Button>
-              <Button href={site.social.github} variant="secondary" external icon={<GitHubIcon class="h-4 w-4" />}>
+              </a>
+              <a
+                href={site.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 border border-paper-ink/25 px-6 py-3 text-sm font-medium text-paper-ink transition-colors hover:border-paper-ink/50 hover:bg-paper-ink/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7490]"
+              >
+                <GitHubIcon class="h-4 w-4" />
                 GitHub
-              </Button>
+              </a>
               {linkedin ? (
-                <Button href={linkedin} variant="secondary" external icon={<LinkedInIcon class="h-4 w-4" />}>
+                <a
+                  href={linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 border border-paper-ink/25 px-6 py-3 text-sm font-medium text-paper-ink transition-colors hover:border-paper-ink/50 hover:bg-paper-ink/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0e7490]"
+                >
+                  <LinkedInIcon class="h-4 w-4" />
                   LinkedIn
-                </Button>
+                </a>
               ) : null}
             </div>
-            <div class="flex flex-wrap gap-4 text-sm sm:justify-end">
-              <a href={`mailto:${site.email}`} class="text-muted transition-colors hover:text-foreground">
+
+            <div class="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[#3d4a5c]">
+              <a href={`mailto:${site.email}`} class={`${link} hover:text-paper-ink`}>
                 {site.email}
               </a>
               {cv.available ? (
-                <a
-                  href={cv.href}
-                  class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-foreground"
-                >
+                <a href={cv.href} class={`${link} hover:text-paper-ink`}>
                   <Download class="h-3.5 w-3.5" aria-hidden="true" />
                   CV (PDF)
                 </a>
               ) : null}
             </div>
-            <p class="inline-flex items-center gap-1.5 text-xs text-muted/80 animate-pulse-glow sm:justify-end sm:text-right">
+
+            <p class="inline-flex items-center gap-1.5 text-sm text-[#5b6b7d]">
               <MapPin class="h-3.5 w-3.5" aria-hidden="true" />
               {contact.replyNote}
             </p>
-          </Reveal>
+          </div>
         </div>
       </div>
-    </Section>
+    </section>
   );
 }

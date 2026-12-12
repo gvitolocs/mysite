@@ -1,0 +1,41 @@
+name: portfolio CI
+
+# Clean-checkout gate for the Astro/Solid portfolio: install, type check and the full build
+# (which also builds Poko into dist/poko/). Nothing here publishes or deploys.
+
+on:
+  pull_request:
+  push:
+    branches: [main, codex/gvitolo-gsap]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            poko/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npm run check
+
+      - name: Build site and Poko
+        run: npm run build

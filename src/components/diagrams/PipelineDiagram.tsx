@@ -15,7 +15,7 @@ export function PipelineDiagram() {
       <Node x={10} y={28} w={160} h={64} title="951 archives" sub="Feb 2024–Sep 2026" />
       <Node x={200} y={28} w={160} h={64} title="Transactional import" sub="resumable stages" />
       <g>
-        <rect x="390" y="28" width="160" height="150" rx="10" fill="rgba(45,212,191,0.04)" stroke="rgba(45,212,191,0.45)" />
+        <rect x="390" y="28" width="160" height="150" rx="10" fill="rgba(34,211,238,0.04)" stroke="rgba(34,211,238,0.45)" />
         <text x="470" y="54" text-anchor="middle" font-size="13.5" fill="#f4f4f5" class="font-sans">
           PostgreSQL
         </text>

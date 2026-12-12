@@ -38,7 +38,7 @@ export function HmiDiagram() {
           const y = 220 + Math.floor(i / 2) * 24;
           return (
             <g>
-              <rect x={x} y={y} width="94" height="20" rx="10" fill="rgba(45,212,191,0.06)" stroke="rgba(45,212,191,0.25)" />
+              <rect x={x} y={y} width="94" height="20" rx="10" fill="rgba(34,211,238,0.06)" stroke="rgba(34,211,238,0.25)" />
               <text x={x + 47} y={y + 13.5} text-anchor="middle" font-size="10" fill="#a1a1aa" class="font-mono">
                 {r}
               </text>

@@ -17,7 +17,7 @@ export function CardVaultDiagram() {
         <rect x="60" y="48" width="100" height="176" rx="16" />
         <rect x="95" y="58" width="30" height="4" rx="2" fill="rgba(255,255,255,0.2)" stroke="none" />
         <rect x="74" y="74" width="72" height="12" rx="6" stroke="rgba(255,255,255,0.14)" />
-        <rect x="74" y="96" width="33" height="46" rx="4" stroke="rgba(45,212,191,0.4)" />
+        <rect x="74" y="96" width="33" height="46" rx="4" stroke="rgba(34,211,238,0.4)" />
         <rect x="113" y="96" width="33" height="46" rx="4" stroke="rgba(255,255,255,0.14)" />
         <rect x="74" y="150" width="33" height="46" rx="4" stroke="rgba(255,255,255,0.14)" />
         <rect x="113" y="150" width="33" height="46" rx="4" stroke="rgba(129,140,248,0.4)" />

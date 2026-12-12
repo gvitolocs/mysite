@@ -1,12 +1,13 @@
 # Giuseppe Vitolo's portfolio
 
-Live site: https://gvitolo.vercel.app/ · Poko Genesis, the 3D voxel experiment: https://gvitolo.vercel.app/poko/
+Live site: https://gvitolo.me/ · Poko Genesis, the 3D voxel experiment: https://gvitolo.me/poko/
 
 Static [Astro](https://astro.build) site whose UI is written in [SolidJS](https://www.solidjs.com). Shared copy and project links are in `src/data/content.ts`.
 
-- Components render to plain HTML at build time. Only two Solid islands ship JavaScript: `Navbar` (scroll state, mobile menu, active section) and `HeroField` (about 14 KB of JS in total).
+- Components render to plain HTML at build time. Only two Solid islands ship hydration JavaScript: `Navbar` (scroll state, mobile menu, active section) and `HeroField` (about 14 KB of JS in total), plus one bundled module script for the motion system below.
 - The hero background is a particle field written in Rust (`wasm/hero-field`): simulation and pixels run as WebAssembly, and JavaScript only copies each frame to a canvas. It loads when the page is idle and stays off for `prefers-reduced-motion` and Save-Data.
-- Every other animation is CSS (scroll-driven reveals, SVG flows, marquee) and sits behind `prefers-reduced-motion: no-preference`.
+- Page motion is [GSAP](https://gsap.com) (`gsap` + `ScrollTrigger`, initialized in `src/scripts/motion.ts`): a staggered hero entrance, scroll-triggered section reveals and gentle screenshot parallax. Everything is progressive enhancement — the static HTML is fully visible without JS — and `gsap.matchMedia()`/`gsap.context()` keep reduced-motion, Save-Data and coarse-pointer visitors free of animation.
+- Ambient CSS animation (marquee, SVG flows, scroll-progress bar, metric bars) sits behind `prefers-reduced-motion: no-preference`.
 - Project screenshots are real captures of the live sites (`src/assets/projects`), converted to AVIF at build time. Projects without a public screenshot show a diagram labelled as an architecture diagram, built only from the facts below.
 - Technology logos come from [simple-icons](https://simpleicons.org) through one cached sprite (`/icons.svg`); UI icons come from [lucide](https://lucide.dev).
 
@@ -31,7 +32,7 @@ npm run build
 
 `npm run cv:sync` downloads `Giuseppe_Vitolo_EN.pdf` from the resume repository and validates the PDF header before replacing `public/cv.pdf`. The portrait is `src/assets/giuseppe-vitolo.jpg` (also in `public/` for the Open Graph image), taken from an existing CV.
 
-The existing Vercel project is `mysite` (`prj_RvC32Suxq8gRmV5mvKbrvjQOppus`) in `giuseppevitolo17s-projects`; `vercel.json` selects the Astro preset. Preserve the production domain `gvitolo.vercel.app`.
+The existing Vercel project is `mysite` (`prj_RvC32Suxq8gRmV5mvKbrvjQOppus`) in `giuseppevitolo17s-projects`; `vercel.json` selects the Astro preset. Production is served on the custom domain `gvitolo.me`; `site` in `astro.config.mjs` is `https://gvitolo.me`, which drives the canonical link and Open Graph URL. Keep the DNS and the existing `vercel.json` redirects/cache headers untouched.
 
 ## Project figures
 

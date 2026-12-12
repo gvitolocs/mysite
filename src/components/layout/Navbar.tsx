@@ -55,21 +55,21 @@ export default function Navbar() {
       class={cn(
         "fixed inset-x-0 top-0 z-[100] border-b transition-[background-color,border-color,backdrop-filter] duration-300",
         scrolled()
-          ? "border-white/[0.1] bg-[color-mix(in_oklab,var(--background)_88%,transparent)] backdrop-blur-xl"
-          : "border-transparent bg-[color-mix(in_oklab,var(--background)_70%,transparent)] backdrop-blur-md",
+          ? "border-white/10 bg-[color-mix(in_oklab,var(--background)_90%,transparent)] backdrop-blur-xl"
+          : "border-white/[0.06] bg-[color-mix(in_oklab,var(--background)_72%,transparent)] backdrop-blur-md",
       )}
     >
       <div aria-hidden="true" class="scroll-progress" />
-      <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-6 lg:px-8">
+      <nav class="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 py-4 sm:px-8 lg:px-10">
         <a
           href="#hero"
           class="font-display text-sm font-semibold tracking-tight text-foreground transition-colors hover:text-accent"
         >
           {site.firstName}
-          <span class="text-muted">.</span>
+          <span class="text-accent">.</span>
         </a>
 
-        <ul class="hidden items-center gap-0.5 lg:flex">
+        <ul class="hidden items-center gap-1 lg:flex">
           <For each={navLinks}>
             {(l) => (
               <li>
@@ -77,8 +77,8 @@ export default function Navbar() {
                   href={l.href}
                   aria-current={isActive(l.href) ? "location" : undefined}
                   class={cn(
-                    "rounded-full px-3 py-1.5 text-sm transition-colors hover:bg-white/[0.04] hover:text-foreground",
-                    isActive(l.href) ? "bg-white/[0.06] text-foreground" : "text-muted",
+                    "rounded-sm px-2.5 py-1.5 font-mono text-sm uppercase tracking-[0.08em] transition-colors hover:text-foreground",
+                    isActive(l.href) ? "text-accent" : "text-muted",
                   )}
                 >
                   {l.label}
@@ -93,14 +93,14 @@ export default function Navbar() {
             href={site.social.github}
             target="_blank"
             rel="noopener noreferrer"
-            class="hidden items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-sm text-muted transition-colors hover:border-white/20 hover:text-foreground sm:inline-flex"
+            class="hidden items-center gap-2 border border-white/15 px-3 py-1.5 font-mono text-sm uppercase tracking-[0.08em] text-muted transition-colors hover:border-accent/50 hover:text-foreground sm:inline-flex"
           >
             <GitHubIcon />
             GitHub
           </a>
           <button
             type="button"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-foreground transition-transform active:scale-95 lg:hidden"
+            class="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-foreground transition-transform active:scale-95 lg:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open()}
             aria-controls="mobile-menu"
@@ -113,7 +113,12 @@ export default function Navbar() {
                   open() && "translate-y-2 rotate-45",
                 )}
               />
-              <span class={cn("h-0.5 w-full rounded-full bg-foreground transition-opacity", open() && "opacity-0")} />
+              <span
+                class={cn(
+                  "h-0.5 w-full rounded-full bg-foreground transition-opacity",
+                  open() && "opacity-0",
+                )}
+              />
               <span
                 class={cn(
                   "h-0.5 w-full origin-center rounded-full bg-foreground transition-transform",
@@ -135,8 +140,8 @@ export default function Navbar() {
                     href={l.href}
                     aria-current={isActive(l.href) ? "location" : undefined}
                     class={cn(
-                      "block rounded-lg px-2 py-2.5 text-sm transition-colors hover:bg-white/[0.04] hover:text-foreground",
-                      isActive(l.href) ? "bg-white/[0.06] text-foreground" : "text-muted",
+                      "block rounded-sm px-2 py-2.5 font-mono text-sm uppercase tracking-[0.08em] transition-colors hover:bg-white/[0.04] hover:text-foreground",
+                      isActive(l.href) ? "text-accent" : "text-muted",
                     )}
                     onClick={() => setOpen(false)}
                   >
